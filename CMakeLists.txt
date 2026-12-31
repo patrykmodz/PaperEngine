@@ -21,6 +21,12 @@ add_library(PaperEngine STATIC ${PAPERENGINE_SOURCES})
 
 add_executable(GAME ${GAME_SOURCES})
 
+add_custom_command(TARGET GAME POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glfw/lib-mingw-w64/glfw3.dll"
+        "$<TARGET_FILE_DIR:GAME>"
+)
+
 target_include_directories(thirdparty
     PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glad/include"
