@@ -6,7 +6,7 @@
 #include <GLFW/glfw3.h>
 
 #include <iostream>
-#include "../paper/log/log.h"
+#include "../paper/core/log/log.h"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     glViewport(0, 0, width, height);
@@ -29,10 +29,8 @@ int main() {
 
     GLFWwindow* window = glfwCreateWindow(1280, 720, "PaperEngine", NULL, NULL);
 
-    Log::Test();
-
     if(!window) {
-        std::cout << "Failed to create GLFW window" << std::endl;
+        Log::Error("Failed to create GLFW window");
         glfwTerminate();
         return -1;
     }
@@ -41,7 +39,7 @@ int main() {
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
     if(!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        std::cout << "Failed to initialise GLAD" << std::endl;
+        Log::Error("Failed to initialise GLAD");
         return -1;
     }
 
