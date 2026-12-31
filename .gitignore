@@ -1,0 +1,10 @@
+# build output
+build/
+
+# emacs
+*~
+.#*
+TAGS
+
+# misc
+TODO.txt
