@@ -52,8 +52,8 @@ int main() {
 
     Shader defaultShader;
 
-    defaultShader.SetVertexPath("src/paper/shaders/default.vert");
-    defaultShader.SetFragmentPath("src/paper/shaders/default.frag");
+    defaultShader.SetVertexPath("shaders/default.vert");
+    defaultShader.SetFragmentPath("shaders/default.frag");
     defaultShader.BuildShader();
     defaultShader.Activate();
 

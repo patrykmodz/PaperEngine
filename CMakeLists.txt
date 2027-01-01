@@ -25,6 +25,9 @@ add_custom_command(TARGET GAME POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glfw/lib-mingw-w64/glfw3.dll"
         "$<TARGET_FILE_DIR:GAME>"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/paper/shaders"
+        "$<TARGET_FILE_DIR:GAME>/shaders"
 )
 
 target_include_directories(thirdparty
