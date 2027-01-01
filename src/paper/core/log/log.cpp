@@ -21,15 +21,15 @@ void Log::Info(const std::string& message) {
 }
 
 void Log::Debug(const std::string& message) {
-    std::cout << Colour::Blue << "[ DEBUG ]" << << message << Colour::Reset << "\n";
+    std::cout << Colour::Blue << "[ DEBUG ]" << message << Colour::Reset << "\n";
 }
 
 void Log::Warn(const std::string& message) {
-    std::cout << Colour::Yellow << "[ WARN ]" message << Colour::Reset << "\n";
+    std::cout << Colour::Yellow << "[ WARN ]" << message << Colour::Reset << "\n";
 }
 
 void Log::Error(const std::string& message) {
-    std::cout << Colour::Red << "[ ERROR ]" message << Colour::Reset << "\n";
+    std::cout << Colour::Red << "[ ERROR ]" << message << Colour::Reset << "\n";
 }
 
 void Log::Test() {
