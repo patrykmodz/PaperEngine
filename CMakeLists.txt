@@ -27,7 +27,10 @@ add_custom_command(TARGET GAME POST_BUILD
         "$<TARGET_FILE_DIR:GAME>"
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/src/paper/shaders"
-        "$<TARGET_FILE_DIR:GAME>/shaders"
+        "$<TARGET_FILE_DIR:GAME>/src/paper/shaders"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/game/assets"
+        "$<TARGET_FILE_DIR:GAME>/src/game/assets"
 )
 
 target_include_directories(thirdparty
@@ -39,12 +42,14 @@ target_include_directories(PaperEngine
     PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glfw/include"
         "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glad/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/"
 )
 
 target_include_directories(GAME
     PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glad/include"
         "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glfw/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/"
 )
 
 target_link_libraries(PaperEngine
