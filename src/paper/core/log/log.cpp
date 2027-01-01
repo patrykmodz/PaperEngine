@@ -17,19 +17,19 @@ bool Log::Init() {
 }
 
 void Log::Info(const std::string& message) {
-    std::cout << Colour::Magenta << message << Colour::Reset << "\n";
+    std::cout << Colour::Magenta << "[ INFO ]" << message << Colour::Reset << "\n";
 }
 
 void Log::Debug(const std::string& message) {
-    std::cout << Colour::Blue << message << Colour::Reset << "\n";
+    std::cout << Colour::Blue << "[ DEBUG ]" << << message << Colour::Reset << "\n";
 }
 
 void Log::Warn(const std::string& message) {
-    std::cout << Colour::Yellow << message << Colour::Reset << "\n";
+    std::cout << Colour::Yellow << "[ WARN ]" message << Colour::Reset << "\n";
 }
 
 void Log::Error(const std::string& message) {
-    std::cout << Colour::Red << message << Colour::Reset << "\n";
+    std::cout << Colour::Red << "[ ERROR ]" message << Colour::Reset << "\n";
 }
 
 void Log::Test() {
