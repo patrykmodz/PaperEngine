@@ -77,6 +77,10 @@ void Shader::Activate() {
     glUseProgram(shaderProgram);
 }
 
+unsigned int Shader::GetProgramID() const {
+    return shaderProgram;
+}
+
 void Shader::CleanUp() {
     glDeleteProgram(shaderProgram);
     vertexShader = 0;

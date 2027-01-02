@@ -5,6 +5,8 @@
 
 class Shader {
     public:
+        unsigned int GetProgramID() const;
+
         void SetVertexPath(const char* vertexPath);
         void SetFragmentPath(const char* fragmentPath);
 
@@ -12,9 +14,9 @@ class Shader {
         void Activate();
         void CleanUp();
     private:
+        unsigned int shaderProgram = 0;
         unsigned int vertexShader = 0;
         unsigned int fragmentShader = 0;
-        unsigned int shaderProgram = 0;
 
         std::string vertexShaderSource;
         std::string fragmentShaderSource;
