@@ -38,19 +38,14 @@ target_include_directories(thirdparty
         "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glad/include"
 )
 
-target_include_directories(PaperEngine
-    PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glfw/include"
-        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glad/include"
-        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/"
+set(THIRDPARTY_INCLUDES
+    "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glad/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glfw/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty"
 )
 
-target_include_directories(GAME
-    PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glad/include"
-        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glfw/include"
-        "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/"
-)
+target_include_directories(PaperEngine PRIVATE ${THIRDPARTY_INCLUDES})
+target_include_directories(GAME PRIVATE ${THIRDPARTY_INCLUDES})
 
 target_link_libraries(PaperEngine
     PRIVATE
